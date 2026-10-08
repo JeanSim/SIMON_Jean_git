@@ -465,6 +465,7 @@ safe_margin = 0.2
 script = ExtResource("1_70ait")
 
 [node name="PlayerCollider" type="CollisionShape2D" parent="." unique_id=388334415]
+unique_name_in_owner = true
 shape = SubResource("CapsuleShape2D_2q3ad")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=2099264567]
@@ -500,3 +501,13 @@ one_shot = true
 process_callback = 0
 wait_time = 0.1
 one_shot = true
+
+[node name="LedgeClimbRayCast" type="RayCast2D" parent="." unique_id=262054409]
+unique_name_in_owner = true
+position = Vector2(3, -26)
+target_position = Vector2(11, 17)
+
+[node name="LedgeSpaceRaycast" type="RayCast2D" parent="." unique_id=370767735]
+unique_name_in_owner = true
+position = Vector2(-21, 24)
+target_position = Vector2(0, -50)
