@@ -13,8 +13,11 @@ enum STATE {
 const FALL_GRAVITY := 1500.0
 const FALL_VELOCITY := 500.0
 const WALK_VELOCITY := 200.0
+const JUMP_VELOCITY := -600.0
+const JUMP_DECELERATION := 1500.0
 
 @onready var animated_sprite: AnimatedSprite2D = %AnimatedSprite
+@onready var coyote_timer: Timer = $CoyoteTimer
 
 var active_state := STATE.FALL
 
@@ -26,12 +29,20 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func switch_state(to_state: STATE) -> void:
+	var previous_state = active_state
 	active_state = to_state
 	
 	## state specific things that need to run only once upon entering a new state
 	match active_state:
 		STATE.FALL:
 			animated_sprite.play("fall")
+			if previous_state == STATE.FLOOR:
+				coyote_timer.start()
+		
+		STATE.JUMP:
+			animated_sprite.play("jump")
+			velocity.y = JUMP_VELOCITY
+			coyote_timer.stop()
 
 #defining player movements and state transitions
 func process_state(delta: float) -> void:
@@ -46,6 +57,8 @@ func process_state(delta: float) -> void:
 			## Transition to go from falling to move on the floor
 			if is_on_floor():
 				switch_state(STATE.FLOOR)
+			elif Input.is_action_just_pressed("jump") and coyote_timer.time_left > 0:
+				switch_state(STATE.JUMP)
 			
 		STATE.FLOOR:
 			if Input.get_axis("move_left", "move_right"):
@@ -58,6 +71,16 @@ func process_state(delta: float) -> void:
 			
 			## Transition to avoid walking in the air and start falling
 			if not is_on_floor():
+				switch_state(STATE.FALL)
+			elif Input.is_action_just_pressed("jump"):
+				switch_state(STATE.JUMP)
+				
+		STATE.JUMP:
+			velocity.y = move_toward(velocity.y, 0, JUMP_DECELERATION * delta)
+			handle_movement()
+			
+			if Input.is_action_just_released("jump") or velocity.y >= 0 :
+				velocity.y = 0
 				switch_state(STATE.FALL)
 
 func handle_movement() -> void:
