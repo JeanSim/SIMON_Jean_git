@@ -18,6 +18,7 @@ const JUMP_DECELERATION := 1500.0
 const DOUBLE_JUMP_VELOCITY := - 450.0
 const FLOAT_GRAVITY := 200.0
 const FLOAT_VELOCITY := 100.0
+const LEDGE_JUMP_VELOCITY := -500.0
 
 @onready var animated_sprite: AnimatedSprite2D = %AnimatedSprite
 @onready var coyote_timer: Timer = $CoyoteTimer
@@ -78,6 +79,9 @@ func switch_state(to_state: STATE) -> void:
 			## Aligning the y position of the player to the ledge
 			global_position.y = ledge_climb_ray_cast.get_collision_point().y
 			can_double_jump = true
+		STATE.LEDGE_JUMP:
+			animated_sprite.play("double_jump")
+			velocity.y = LEDGE_JUMP_VELOCITY
 
 #defining player movements and state transitions
 func process_state(delta: float) -> void:
@@ -117,7 +121,7 @@ func process_state(delta: float) -> void:
 			elif Input.is_action_just_pressed("jump"):
 				switch_state(STATE.JUMP)
 				
-		STATE.JUMP, STATE.DOUBLE_JUMP:
+		STATE.JUMP, STATE.DOUBLE_JUMP, STATE.LEDGE_JUMP:
 			velocity.y = move_toward(velocity.y, 0, JUMP_DECELERATION * delta)
 			handle_movement()
 			
@@ -145,6 +149,12 @@ func process_state(delta: float) -> void:
 				offset.x *= facing_direction
 				position += offset
 				switch_state(STATE.FLOOR)
+			elif Input.is_action_just_pressed("jump"):
+				var progress := inverse_lerp(0, animated_sprite.sprite_frames.get_frame_count("ledge_climb"),animated_sprite.frame)
+				var  offset := ledge_climb_offset()
+				offset.x *= facing_direction * progress
+				position += offset
+				switch_state(STATE.LEDGE_JUMP)
 
 func handle_movement() -> void:
 	var input_direction := signf(Input.get_axis("move_left", "move_right"))
