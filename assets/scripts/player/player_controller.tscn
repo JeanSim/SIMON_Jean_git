@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://b26t4xjx78jgi"]
+
+[ext_resource type="PackedScene" uid="uid://da84ajuoi0pue" path="res://assets/scenes/levels/pixel_level.tscn" id="1_bw1v7"]
+
+[node name="PixelLevel" unique_id=1487609077 instance=ExtResource("1_bw1v7")]

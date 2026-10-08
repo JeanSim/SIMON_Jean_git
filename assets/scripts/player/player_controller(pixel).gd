@@ -10,6 +10,12 @@ enum STATE {
 	LEDGE_JUMP,
 }
 
+const FALL_GRAVITY := 1500.0
+const FALL_VELOCITY := 500.0
+const WALK_VELOCITY := 200.0
+
+@onready var animated_sprite: AnimatedSprite2D = %AnimatedSprite
+
 var active_state := STATE.FALL
 
 func _ready() -> void:
@@ -25,10 +31,17 @@ func switch_state(to_state: STATE) -> void:
 	## state specific things that need to run only once upon entering a new state
 	match active_state:
 		STATE.FALL:
-			pass
+			animated_sprite.play("fall")
 
 #defining player movements and state transitions
 func process_state(delta: float) -> void:
 	match active_state:
 		STATE.FALL:
-			pass
+			velocity.y = move_toward(velocity.y, FALL_VELOCITY, FALL_GRAVITY * delta)
+			handle_movement()
+
+func handle_movement() -> void:
+	var input_direction := signf(Input.get_axis("move_left", "move_right"))
+	if input_direction:
+		animated_sprite.flip_h = input_direction < 0
+	velocity.x = input_direction * WALK_VELOCITY
