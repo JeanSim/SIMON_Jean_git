@@ -36,9 +36,29 @@ func switch_state(to_state: STATE) -> void:
 #defining player movements and state transitions
 func process_state(delta: float) -> void:
 	match active_state:
+		
 		STATE.FALL:
+			
 			velocity.y = move_toward(velocity.y, FALL_VELOCITY, FALL_GRAVITY * delta)
+			
 			handle_movement()
+			
+			## Transition to go from falling to move on the floor
+			if is_on_floor():
+				switch_state(STATE.FLOOR)
+			
+		STATE.FLOOR:
+			if Input.get_axis("move_left", "move_right"):
+				animated_sprite.play("walk")
+				
+			else :
+				animated_sprite.play("idle")
+			
+			handle_movement()
+			
+			## Transition to avoid walking in the air and start falling
+			if not is_on_floor():
+				switch_state(STATE.FALL)
 
 func handle_movement() -> void:
 	var input_direction := signf(Input.get_axis("move_left", "move_right"))
