@@ -495,3 +495,8 @@ drag_bottom_margin = 0.1
 process_callback = 0
 wait_time = 0.2
 one_shot = true
+
+[node name="FloatCooldown" type="Timer" parent="." unique_id=71159544]
+process_callback = 0
+wait_time = 0.1
+one_shot = true
