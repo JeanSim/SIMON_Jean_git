@@ -511,3 +511,8 @@ target_position = Vector2(11, 17)
 unique_name_in_owner = true
 position = Vector2(-21, 24)
 target_position = Vector2(0, -50)
+
+[node name="WallSlideRayCast" type="RayCast2D" parent="." unique_id=1964378889]
+unique_name_in_owner = true
+position = Vector2(-1, -9)
+target_position = Vector2(21, 0)

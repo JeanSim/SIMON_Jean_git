@@ -30,6 +30,7 @@ const LEDGE_JUMP_VELOCITY := -500.0
 @onready var player_collider: CollisionShape2D = %PlayerCollider
 @onready var ledge_climb_ray_cast: RayCast2D = %LedgeClimbRayCast
 @onready var ledge_space_raycast: RayCast2D = %LedgeSpaceRaycast
+@onready var wall_slide_ray_cast: RayCast2D = %WallSlideRayCast
 
 var active_state := STATE.FALL
 var can_double_jump := false
