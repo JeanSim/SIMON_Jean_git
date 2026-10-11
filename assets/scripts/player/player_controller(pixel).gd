@@ -23,6 +23,7 @@ const JUMP_DECELERATION := 1500.0
 const DOUBLE_JUMP_VELOCITY := - 450.0
 const FLOAT_GRAVITY := 200.0
 const FLOAT_VELOCITY := 100.0
+const FLOAT_ACCELERATION := 700.0
 const LEDGE_JUMP_VELOCITY := -500.0
 const WALL_SLIDE_GRAVITY := 300
 const WALL_SLIDE_VELOCITY := 500.0
@@ -222,7 +223,7 @@ func process_state(delta: float) -> void:
 				
 		STATE.FLOAT:
 			velocity.y = move_toward(velocity.y, FLOAT_VELOCITY, FLOAT_GRAVITY * delta)
-			handle_movement()
+			handle_movement(0, WALK_VELOCITY, FLOAT_ACCELERATION * delta)
 			
 			if is_on_floor():
 				switch_state(STATE.FLOOR)
