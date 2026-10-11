@@ -33,6 +33,8 @@ const WALL_CLIMB_VELOCITY := -300.0
 const WALL_CLIMB_LENGTH := 65.0
 const DASH_LENGTH := 100.0
 const DASH_VELOCITY := 600.0
+const SPRINTING_VELOCITY := 400.0
+const SPRINTING_ACCELERATION := 1800.0
 
 @onready var animated_sprite: AnimatedSprite2D = %AnimatedSprite
 @onready var coyote_timer: Timer = $CoyoteTimer
@@ -50,6 +52,7 @@ var facing_direction := 1.0
 var saved_position := Vector2.ZERO
 var can_dash := false
 var dash_jump_buffer := false
+var is_sprinting := false
 
 func _ready() -> void:
 	switch_state(active_state)
@@ -86,6 +89,7 @@ func switch_state(to_state: STATE) -> void:
 			animated_sprite.play("double_jump")
 			velocity.y = DOUBLE_JUMP_VELOCITY
 			can_double_jump = false
+			is_sprinting = false
 			
 		STATE.FLOAT:
 			## Checking if the float is on cooldown
@@ -94,6 +98,7 @@ func switch_state(to_state: STATE) -> void:
 				return
 			animated_sprite.play("float")
 			velocity.y = 0
+			is_sprinting = false
 			
 		STATE.LEDGE_CLIMB:
 			animated_sprite.play("ledge_climb")
@@ -105,12 +110,14 @@ func switch_state(to_state: STATE) -> void:
 		STATE.LEDGE_JUMP:
 			animated_sprite.play("double_jump")
 			velocity.y = LEDGE_JUMP_VELOCITY
+			is_sprinting = false
 			
 		STATE.WALL_SLIDE:
 			animated_sprite.play("wall_slide")
 			velocity.y = 0
 			can_double_jump = true
 			can_dash = true
+			is_sprinting = false
 		
 		STATE.WALL_JUMP:
 			animated_sprite.play("jump")
