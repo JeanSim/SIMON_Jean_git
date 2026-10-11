@@ -102,6 +102,13 @@ func switch_state(to_state: STATE) -> void:
 			animated_sprite.play("wall_slide")
 			velocity.y = 0
 			can_double_jump = true
+		
+		STATE.WALL_JUMP:
+			animated_sprite.play("jump")
+			velocity.y = WALL_JUMP_VELOCITY
+			## Forcing the player to look towards the direction they jump to from the wall
+			set_facing_direction(-facing_direction)
+			saved_position = position
 
 #defining player movements and state transitions
 func process_state(delta: float) -> void:
@@ -143,9 +150,19 @@ func process_state(delta: float) -> void:
 			elif Input.is_action_just_pressed("jump"):
 				switch_state(STATE.JUMP)
 				
-		STATE.JUMP, STATE.DOUBLE_JUMP, STATE.LEDGE_JUMP:
+		STATE.JUMP, STATE.DOUBLE_JUMP, STATE.LEDGE_JUMP, STATE.WALL_JUMP:
 			velocity.y = move_toward(velocity.y, 0, JUMP_DECELERATION * delta)
-			handle_movement()
+			if active_state == STATE.WALL_JUMP:
+				var distance := absf(position.x - saved_position.x)
+				if distance >= WALL_JUMP_LENGTH or can_wall_slide():
+					active_state = STATE.JUMP
+				else:
+					## If wall jump not finished forcing the player movement toward facing direction
+					handle_movement(facing_direction)
+					
+			## Back to basic jump behavior if it's not a wall jump specifically
+			if active_state != STATE.WALL_JUMP:
+				handle_movement()
 			
 			if Input.is_action_just_released("jump") or velocity.y >= 0 :
 				velocity.y = 0
@@ -191,6 +208,9 @@ func process_state(delta: float) -> void:
 				switch_state(STATE.LEDGE_CLIMB)
 			elif not can_wall_slide():
 				switch_state(STATE.FALL)
+			elif Input.is_action_just_pressed("jump"):
+				switch_state(STATE.WALL_JUMP)
+				
 
 func handle_movement(input_direction: float = 0) -> void:
 	if input_direction == 0:
