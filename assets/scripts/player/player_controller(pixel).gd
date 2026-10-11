@@ -8,6 +8,7 @@ enum STATE {
 	FLOAT,
 	LEDGE_CLIMB,
 	LEDGE_JUMP,
+	WALL_SLIDE,
 	WALL_JUMP,
 	WALL_CLIMB,
 	DASH,
@@ -87,9 +88,15 @@ func switch_state(to_state: STATE) -> void:
 			## Aligning the y position of the player to the ledge
 			global_position.y = ledge_climb_ray_cast.get_collision_point().y
 			can_double_jump = true
+		
 		STATE.LEDGE_JUMP:
 			animated_sprite.play("double_jump")
 			velocity.y = LEDGE_JUMP_VELOCITY
+			
+		STATE.WALL_SLIDE:
+			animated_sprite.play("wall_slide")
+			velocity.y = 0
+			can_double_jump = true
 
 #defining player movements and state transitions
 func process_state(delta: float) -> void:
@@ -113,6 +120,8 @@ func process_state(delta: float) -> void:
 					switch_state(STATE.FLOAT)
 			elif is_input_toward_facing() and is_ledge() and is_space():
 				switch_state(STATE.LEDGE_CLIMB)
+			elif is_input_toward_facing() and can_wall_slide():
+				switch_state(STATE.WALL_SLIDE)
 			
 		STATE.FLOOR:
 			if Input.get_axis("move_left", "move_right"):
@@ -149,6 +158,9 @@ func process_state(delta: float) -> void:
 				switch_state(STATE.FALL)
 			elif is_input_toward_facing() and is_ledge() and is_space():
 				switch_state(STATE.LEDGE_CLIMB)
+			elif is_input_toward_facing() and can_wall_slide():
+				switch_state(STATE.WALL_SLIDE)
+				
 		STATE.LEDGE_CLIMB:
 			## The state ends when the player has ENDED the ledge climb animation
 			if not animated_sprite.is_playing():
@@ -163,6 +175,17 @@ func process_state(delta: float) -> void:
 				offset.x *= facing_direction * progress
 				position += offset
 				switch_state(STATE.LEDGE_JUMP)
+				
+		STATE.WALL_SLIDE:
+			velocity.y = move_toward(velocity.y, WALL_SLIDE_VELOCITY, WALL_SLIDE_GRAVITY * delta)
+			handle_movement()
+			
+			if is_on_floor():
+				switch_state(STATE.FLOOR)
+			elif is_ledge() and is_space():
+				switch_state(STATE.LEDGE_CLIMB)
+			elif not can_wall_slide():
+				switch_state(STATE.FALL)
 
 func handle_movement() -> void:
 	var input_direction := signf(Input.get_axis("move_left", "move_right"))
