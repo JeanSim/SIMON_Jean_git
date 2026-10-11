@@ -169,9 +169,14 @@ func handle_movement() -> void:
 	if input_direction:
 		animated_sprite.flip_h = input_direction < 0
 		facing_direction = input_direction
+		## Flips the ray cast to detect ledges just like the sprite
 		ledge_climb_ray_cast.position.x = input_direction * absf(ledge_climb_ray_cast.position.x)
 		ledge_climb_ray_cast.target_position.x = input_direction * absf(ledge_climb_ray_cast.target_position.x)
 		ledge_climb_ray_cast.force_raycast_update()
+		## Same for the wall slide cast ray
+		wall_slide_ray_cast.position.x = input_direction * absf(wall_slide_ray_cast.position.x)
+		wall_slide_ray_cast.target_position.x = input_direction * absf(wall_slide_ray_cast.target_position.x)
+		wall_slide_ray_cast.force_raycast_update()
 	velocity.x = input_direction * WALK_VELOCITY
 	
 ## Function to avoid grabbing onto a ledge we are not looking at
@@ -198,3 +203,7 @@ func ledge_climb_offset() -> Vector2:
 	if shape is RectangleShape2D:
 		return Vector2(shape.size.x, -shape.size.y * 0.5)
 	return Vector2.ZERO
+
+## Used to detect if the player is allowed to wall slide
+func can_wall_slide() -> bool:
+	return is_on_wall_only() and wall_slide_ray_cast.is_colliding()
