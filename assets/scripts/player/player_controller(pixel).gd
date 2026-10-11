@@ -146,12 +146,12 @@ func switch_state(to_state: STATE) -> void:
 #defining player movements and state transitions
 func process_state(delta: float) -> void:
 	match active_state:
-		
 		STATE.FALL:
-			
 			velocity.y = move_toward(velocity.y, FALL_VELOCITY, FALL_GRAVITY * delta)
-			
-			handle_movement()
+			if is_sprinting:
+				handle_sprint(delta)
+			else:
+				handle_movement()
 			
 			## Transition to go from falling to move on the floor
 			if is_on_floor():
@@ -171,13 +171,16 @@ func process_state(delta: float) -> void:
 				switch_state(STATE.DASH)
 			
 		STATE.FLOOR:
-			if Input.get_axis("move_left", "move_right"):
-				animated_sprite.play("walk")
-				
-			else :
-				animated_sprite.play("idle")
-			
-			handle_movement()
+			if is_sprinting:
+				animated_sprite.play("sprint")
+				handle_sprint(delta)
+			else:
+				if Input.get_axis("move_left", "move_right"):
+					animated_sprite.play("walk")
+					
+				else :
+					animated_sprite.play("idle")
+				handle_movement()
 			
 			## Transition to avoid walking in the air and start falling
 			if not is_on_floor():
@@ -196,9 +199,12 @@ func process_state(delta: float) -> void:
 				else:
 					## If wall jump not finished forcing the player movement toward facing direction
 					handle_movement(facing_direction)
-					
+			
+			if is_sprinting:
+				handle_sprint(delta)
+			
 			## Back to basic jump behavior if it's not a wall jump specifically
-			if active_state != STATE.WALL_JUMP:
+			elif active_state != STATE.WALL_JUMP:
 				handle_movement()
 			
 			if Input.is_action_just_released("jump") or velocity.y >= 0 :
@@ -227,6 +233,9 @@ func process_state(delta: float) -> void:
 				switch_state(STATE.DASH)
 				
 		STATE.LEDGE_CLIMB:
+			## Ensuring the player can start sprinting in advance in the ledge climb animation for smooth gameplay
+			is_sprinting = Input.is_action_pressed("sprint")
+			
 			## The state ends when the player has ENDED the ledge climb animation
 			if not animated_sprite.is_playing():
 				animated_sprite.play("idle")
@@ -269,6 +278,8 @@ func process_state(delta: float) -> void:
 				switch_state(STATE.LEDGE_JUMP)
 		
 		STATE.DASH:
+			## To start the sprinting once the dash is completed
+			is_sprinting = Input.is_action_pressed("sprint")
 			dash_cooldown.start()
 			if is_on_floor():
 				coyote_timer.start()
