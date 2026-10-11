@@ -328,6 +328,11 @@ func set_facing_direction(direction: float) -> void:
 func is_input_toward_facing() -> bool:
 	return signf(Input.get_axis("move_left","move_right")) == facing_direction
 
+## Function to handle the state of turning around while sprinting
+func is_input_against_facing() -> bool:
+	return signf(Input.get_axis("move_left","move_right")) == -facing_direction
+
+
 ## Checking conditions to ensure the ledge, is a valid ledge
 func is_ledge() -> bool:
 	return is_on_wall_only() and \
