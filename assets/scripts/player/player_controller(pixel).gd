@@ -26,6 +26,9 @@ const FLOAT_VELOCITY := 100.0
 const LEDGE_JUMP_VELOCITY := -500.0
 const WALL_SLIDE_GRAVITY := 300
 const WALL_SLIDE_VELOCITY := 500.0
+## Wall jump length is by pixel amount
+const WALL_JUMP_LENGTH := 30.0
+const WALL_JUMP_VELOCITY := -500.0
 
 
 @onready var animated_sprite: AnimatedSprite2D = %AnimatedSprite
@@ -39,6 +42,8 @@ const WALL_SLIDE_VELOCITY := 500.0
 var active_state := STATE.FALL
 var can_double_jump := false
 var facing_direction := 1.0
+## Used to calcule distance between the player and the wall in context of the wall jump
+var saved_position := Vector2.ZERO
 
 func _ready() -> void:
 	switch_state(active_state)
@@ -187,20 +192,26 @@ func process_state(delta: float) -> void:
 			elif not can_wall_slide():
 				switch_state(STATE.FALL)
 
-func handle_movement() -> void:
-	var input_direction := signf(Input.get_axis("move_left", "move_right"))
-	if input_direction:
-		animated_sprite.flip_h = input_direction < 0
-		facing_direction = input_direction
+func handle_movement(input_direction: float = 0) -> void:
+	if input_direction == 0:
+		input_direction = signf(Input.get_axis("move_left", "move_right"))
+	set_facing_direction(input_direction)
+	velocity.x = input_direction * WALK_VELOCITY
+	
+## Handles changing the direction the player faces but also their ray casts for ledge and walls related states
+func set_facing_direction(direction: float) -> void:
+	if direction:
+		animated_sprite.flip_h = direction < 0
+		facing_direction = direction
 		## Flips the ray cast to detect ledges just like the sprite
-		ledge_climb_ray_cast.position.x = input_direction * absf(ledge_climb_ray_cast.position.x)
-		ledge_climb_ray_cast.target_position.x = input_direction * absf(ledge_climb_ray_cast.target_position.x)
+		ledge_climb_ray_cast.position.x = direction * absf(ledge_climb_ray_cast.position.x)
+		ledge_climb_ray_cast.target_position.x = direction * absf(ledge_climb_ray_cast.target_position.x)
 		ledge_climb_ray_cast.force_raycast_update()
 		## Same for the wall slide cast ray
-		wall_slide_ray_cast.position.x = input_direction * absf(wall_slide_ray_cast.position.x)
-		wall_slide_ray_cast.target_position.x = input_direction * absf(wall_slide_ray_cast.target_position.x)
+		wall_slide_ray_cast.position.x = direction * absf(wall_slide_ray_cast.position.x)
+		wall_slide_ray_cast.target_position.x = direction * absf(wall_slide_ray_cast.target_position.x)
 		wall_slide_ray_cast.force_raycast_update()
-	velocity.x = input_direction * WALK_VELOCITY
+	
 	
 ## Function to avoid grabbing onto a ledge we are not looking at
 func is_input_toward_facing() -> bool:
