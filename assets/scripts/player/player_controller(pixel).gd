@@ -80,7 +80,8 @@ func switch_state(to_state: STATE) -> void:
 			can_dash = true
 		
 		STATE.JUMP:
-			animated_sprite.play("jump")
+			if previous_state != STATE.TURNING:
+				animated_sprite.play("jump")
 			velocity.y = JUMP_VELOCITY
 			coyote_timer.stop()
 			can_dash = true
@@ -142,6 +143,9 @@ func switch_state(to_state: STATE) -> void:
 			saved_position = position
 			can_dash = previous_state == STATE.FLOOR or previous_state == STATE.WALL_SLIDE
 			dash_jump_buffer = false
+			
+		STATE.TURNING:
+			set_facing_direction(-facing_direction)
 
 #defining player movements and state transitions
 func process_state(delta: float) -> void:
@@ -189,6 +193,8 @@ func process_state(delta: float) -> void:
 				switch_state(STATE.JUMP)
 			elif Input.is_action_just_pressed("sprint"):
 				switch_state(STATE.DASH)
+			elif is_sprinting and is_input_against_facing():
+				switch_state(STATE.TURNING)
 				
 		STATE.JUMP, STATE.DOUBLE_JUMP, STATE.LEDGE_JUMP, STATE.WALL_JUMP:
 			velocity.y = move_toward(velocity.y, 0, JUMP_DECELERATION * delta)
@@ -298,6 +304,23 @@ func process_state(delta: float) -> void:
 				switch_state(STATE.LEDGE_CLIMB)
 			elif can_wall_slide():
 				switch_state(STATE.WALL_SLIDE)
+				
+		STATE.TURNING:
+			## Checking if the player wants to turn back the opposite way mid turn
+			if signf(velocity.x) == facing_direction and is_input_against_facing():
+				set_facing_direction(-facing_direction)
+			handle_sprint(delta)
+			
+			if not is_on_floor():
+				switch_state(STATE.FALL)
+			elif not is_sprinting or velocity.x * facing_direction >= SPRINTING_VELOCITY:
+				switch_state(STATE.FLOOR)
+			## Backward jump
+			elif Input.is_action_just_pressed("jump"):
+				animated_sprite.play("double_jump")
+				is_sprinting = false
+				switch_state(STATE.JUMP)
+			
 
 func handle_movement(input_direction: float = 0, horizontal_velocity: float = WALK_VELOCITY, step: float = WALK_VELOCITY) -> void:
 	if input_direction == 0:
