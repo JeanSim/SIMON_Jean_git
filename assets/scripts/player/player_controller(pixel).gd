@@ -288,11 +288,11 @@ func process_state(delta: float) -> void:
 			elif can_wall_slide():
 				switch_state(STATE.WALL_SLIDE)
 
-func handle_movement(input_direction: float = 0) -> void:
+func handle_movement(input_direction: float = 0, horizontal_velocity: float = WALK_VELOCITY, step: float = WALK_VELOCITY) -> void:
 	if input_direction == 0:
 		input_direction = signf(Input.get_axis("move_left", "move_right"))
 	set_facing_direction(input_direction)
-	velocity.x = input_direction * WALK_VELOCITY
+	velocity.x = move_toward(velocity.x, input_direction * horizontal_velocity, step)
 	
 ## Handles changing the direction the player faces but also their ray casts for ledge and walls related states
 func set_facing_direction(direction: float) -> void:
