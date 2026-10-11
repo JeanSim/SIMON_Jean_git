@@ -29,6 +29,8 @@ const WALL_SLIDE_VELOCITY := 500.0
 ## Wall jump length is by pixel amount
 const WALL_JUMP_LENGTH := 30.0
 const WALL_JUMP_VELOCITY := -500.0
+const WALL_CLIMB_VELOCITY := -300.0
+const WALL_CLIMB_LENGTH := 65.0
 
 
 @onready var animated_sprite: AnimatedSprite2D = %AnimatedSprite
@@ -109,6 +111,11 @@ func switch_state(to_state: STATE) -> void:
 			## Forcing the player to look towards the direction they jump to from the wall
 			set_facing_direction(-facing_direction)
 			saved_position = position
+			
+		STATE.WALL_CLIMB:
+			animated_sprite.play("wall_climb")
+			velocity.y = WALL_CLIMB_VELOCITY
+			saved_position = position
 
 #defining player movements and state transitions
 func process_state(delta: float) -> void:
@@ -167,6 +174,8 @@ func process_state(delta: float) -> void:
 			if Input.is_action_just_released("jump") or velocity.y >= 0 :
 				velocity.y = 0
 				switch_state(STATE.FALL)
+			elif Input.is_action_just_pressed("jump"):
+				switch_state(STATE.DOUBLE_JUMP)
 				
 		STATE.FLOAT:
 			velocity.y = move_toward(velocity.y, FLOAT_VELOCITY, FLOAT_GRAVITY * delta)
@@ -210,7 +219,17 @@ func process_state(delta: float) -> void:
 				switch_state(STATE.FALL)
 			elif Input.is_action_just_pressed("jump"):
 				switch_state(STATE.WALL_JUMP)
-				
+			elif Input.is_action_just_pressed("sprint"):
+				if is_input_toward_facing():
+					switch_state(STATE.WALL_CLIMB)
+		
+		STATE.WALL_CLIMB:
+			var distance := absf(position.y - saved_position.y)
+			if distance >= WALL_CLIMB_LENGTH or is_on_ceiling():
+				velocity.y = 0
+				switch_state(STATE.WALL_SLIDE)
+			elif is_ledge():
+				switch_state(STATE.LEDGE_JUMP)
 
 func handle_movement(input_direction: float = 0) -> void:
 	if input_direction == 0:
