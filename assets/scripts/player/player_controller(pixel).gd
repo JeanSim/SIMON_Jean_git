@@ -84,7 +84,6 @@ func switch_state(to_state: STATE) -> void:
 				animated_sprite.play("jump")
 			velocity.y = JUMP_VELOCITY
 			coyote_timer.stop()
-			can_dash = true
 		
 		STATE.DOUBLE_JUMP:
 			animated_sprite.play("double_jump")
@@ -329,7 +328,7 @@ func handle_movement(input_direction: float = 0, horizontal_velocity: float = WA
 	velocity.x = move_toward(velocity.x, input_direction * horizontal_velocity, step)
 	
 func handle_sprint(delta:float)->void:
-	handle_movement(facing_direction,SPRINTING_VELOCITY, SPRINTING_ACCELERATION)
+	handle_movement(facing_direction,SPRINTING_VELOCITY, SPRINTING_ACCELERATION * delta)
 	is_sprinting = Input.is_action_pressed("sprint") and not is_on_wall()
 	
 ## Handles changing the direction the player faces but also their ray casts for ledge and walls related states
