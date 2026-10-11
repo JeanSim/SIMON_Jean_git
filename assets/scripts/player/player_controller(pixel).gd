@@ -23,6 +23,9 @@ const DOUBLE_JUMP_VELOCITY := - 450.0
 const FLOAT_GRAVITY := 200.0
 const FLOAT_VELOCITY := 100.0
 const LEDGE_JUMP_VELOCITY := -500.0
+const WALL_SLIDE_GRAVITY := 300
+const WALL_SLIDE_VELOCITY := 500.0
+
 
 @onready var animated_sprite: AnimatedSprite2D = %AnimatedSprite
 @onready var coyote_timer: Timer = $CoyoteTimer
