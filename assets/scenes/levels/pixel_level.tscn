@@ -2,6 +2,13 @@
 
 [ext_resource type="TileSet" uid="uid://dfd2c8fehjle1" path="res://assets/resources/tilesets/simple_terrain.tres" id="1_hpxiy"]
 [ext_resource type="PackedScene" uid="uid://bimrbusqh5ikp" path="res://assets/prefabs/player/player_controller(pixel).tscn" id="2_jm60u"]
+[ext_resource type="PackedScene" uid="uid://b0vwddxngji44" path="res://assets/scripts/movingPlateform/movingPlateform.tscn" id="2_o87sw"]
+
+[sub_resource type="Curve2D" id="Curve2D_o87sw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1.9073486e-06, 0, 0, 0, 0, 0, 233.10712, 0, 0, 0, 0, 0, 233.74272, 39.75129)
+}
+point_count = 3
 
 [node name="PixelLevel" type="Node2D" unique_id=825849181]
 
@@ -11,4 +18,11 @@ tile_map_data = PackedByteArray("AADn/97/AAABAAAAAADn/9//AAACAAAAAADn/+D/AAACAAA
 tile_set = ExtResource("1_hpxiy")
 
 [node name="PlayerController" parent="." unique_id=1006879140 instance=ExtResource("2_jm60u")]
-position = Vector2(0, -50)
+position = Vector2(-235, -594)
+
+[node name="Path2D" parent="." unique_id=1945317589 instance=ExtResource("2_o87sw")]
+position = Vector2(-76.999985, -521)
+scale = Vector2(6.2932444, 3.119396)
+curve = SubResource("Curve2D_o87sw")
+loop = false
+speed_scale = 0.25

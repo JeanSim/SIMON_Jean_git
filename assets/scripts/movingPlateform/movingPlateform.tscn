@@ -2,12 +2,6 @@
 
 [ext_resource type="Script" uid="uid://6bcxcdmskfqr" path="res://assets/scripts/movingPlateform/moving_plateform.gd" id="1_t0h5m"]
 
-[sub_resource type="Curve2D" id="Curve2D_t0h5m"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0)
-}
-point_count = 2
-
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_t0h5m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t0h5m"]
@@ -53,10 +47,10 @@ _data = {
 
 [node name="Path2D" type="Path2D" unique_id=1945317589]
 scale = Vector2(2.55, 1)
-curve = SubResource("Curve2D_t0h5m")
 script = ExtResource("1_t0h5m")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=1351502100]
+rotates = false
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="PathFollow2D" unique_id=304687754]
 remote_path = NodePath("../../AnimatableBody2D")
@@ -73,4 +67,5 @@ position = Vector2(0.09803915, 0)
 shape = SubResource("RectangleShape2D_t0h5m")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2069331308]
+callback_mode_process = 0
 libraries/ = SubResource("AnimationLibrary_t0h5m")
