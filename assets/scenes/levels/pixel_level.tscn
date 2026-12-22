@@ -3,6 +3,8 @@
 [ext_resource type="TileSet" uid="uid://dfd2c8fehjle1" path="res://assets/resources/tilesets/simple_terrain.tres" id="1_hpxiy"]
 [ext_resource type="PackedScene" uid="uid://bimrbusqh5ikp" path="res://assets/prefabs/player/player_controller(pixel).tscn" id="2_jm60u"]
 [ext_resource type="PackedScene" uid="uid://b0vwddxngji44" path="res://assets/scripts/movingPlateform/movingPlateform.tscn" id="2_o87sw"]
+[ext_resource type="PackedScene" uid="uid://xso3e2s0qiij" path="res://assets/scripts/level_manager.tscn" id="4_80wu2"]
+[ext_resource type="PackedScene" uid="uid://c01g5y3xvotgv" path="res://assets/scripts/collectible/Collectible.tscn" id="5_peglp"]
 
 [sub_resource type="Curve2D" id="Curve2D_o87sw"]
 _data = {
@@ -26,3 +28,24 @@ scale = Vector2(6.2932444, 3.119396)
 curve = SubResource("Curve2D_o87sw")
 loop = false
 speed_scale = 0.25
+
+[node name="LevelManager" parent="." unique_id=1673419978 instance=ExtResource("4_80wu2")]
+position = Vector2(-322, -748)
+
+[node name="Area2D" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="0" unique_id=829328170]
+position = Vector2(245, 177)
+
+[node name="Area2D2" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="1" unique_id=27621159 instance=ExtResource("5_peglp")]
+position = Vector2(755, 173)
+
+[node name="Area2D3" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="2" unique_id=1373563895 instance=ExtResource("5_peglp")]
+position = Vector2(1153, 163)
+
+[node name="Area2D4" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="3" unique_id=1018183230 instance=ExtResource("5_peglp")]
+position = Vector2(1713, 273)
+
+[node name="Area2D" parent="LevelManager/exit_door" parent_id_path=PackedInt32Array(1673419978, 1596567804) index="0" unique_id=1518002529]
+position = Vector2(-113, 169)
+scale = Vector2(0.18772778, 0.17518687)
+
+[editable path="LevelManager"]

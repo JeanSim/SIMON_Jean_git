@@ -4,7 +4,8 @@ var total_collectible: int = 0
 var collectible_collected: int = 0
 
 @onready var collectibles: Node2D = $Collectibles
-@onready var exit_door: Node2D = $exit_door
+@onready var exit_door: Area2D = $exit_door/Area2D
+
 
 
 func _ready() -> void:

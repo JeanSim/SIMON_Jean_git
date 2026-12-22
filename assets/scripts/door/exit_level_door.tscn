@@ -1,19 +1,40 @@
 [gd_scene format=3 uid="uid://b4imrq5uxj650"]
 
 [ext_resource type="Script" uid="uid://d1gv1i5prhnbs" path="res://assets/scripts/door/exit_level_door.gd" id="1_8ncep"]
-[ext_resource type="Texture2D" uid="uid://b2rv1vv2vgxg8" path="res://assets/art/2d/door/exit_level_door_closed.png" id="1_qp767"]
+[ext_resource type="Texture2D" uid="uid://mg0x8mcy0t8t" path="res://assets/art/2d/door/exit_level_door.png" id="2_8ncep"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h4ebn"]
 size = Vector2(127, 203)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_a65vu"]
+atlas = ExtResource("2_8ncep")
+region = Rect2(0, 0, 247, 393)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwekb"]
+atlas = ExtResource("2_8ncep")
+region = Rect2(247, 0, 247, 393)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8ncep"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a65vu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwekb")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Area2D" type="Area2D" unique_id=1518002529]
 script = ExtResource("1_8ncep")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1450058633]
-position = Vector2(-1, 1)
-scale = Vector2(0.5111336, 0.51113355)
-texture = ExtResource("1_qp767")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=856527699]
 position = Vector2(-1.5, 1.5)
 shape = SubResource("RectangleShape2D_h4ebn")
+disabled = true
+
+[node name="door_sprite" type="AnimatedSprite2D" parent="." unique_id=1248358868]
+sprite_frames = SubResource("SpriteFrames_8ncep")
