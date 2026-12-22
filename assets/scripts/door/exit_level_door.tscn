@@ -38,3 +38,5 @@ disabled = true
 
 [node name="door_sprite" type="AnimatedSprite2D" parent="." unique_id=1248358868]
 sprite_frames = SubResource("SpriteFrames_8ncep")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

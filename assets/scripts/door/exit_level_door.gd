@@ -1,5 +1,7 @@
 extends Area2D
 
+signal door_entered
+
 @onready var door_sprite: AnimatedSprite2D = $door_sprite
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
@@ -14,4 +16,8 @@ func _process(delta: float) -> void:
 	
 func open() -> void:
 	door_sprite.frame = 1
-	collision_shape_2d.disabled = false
+	collision_shape_2d.set_deferred("disabled", false)
+
+func _on_body_entered(body: Node2D) -> void:
+	if body is Player:
+		door_entered.emit()
