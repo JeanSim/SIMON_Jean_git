@@ -1,11 +1,20 @@
 extends Node2D
 
+var total_collectible: int = 0
+var collectible_collected: int = 0
 
-# Called when the node enters the scene tree for the first time.
+@onready var collectibles: Node2D = $Collectibles
+@onready var exit_door: Node2D = $exit_door
+
+
 func _ready() -> void:
-	pass # Replace with function body.
+	# Finding every collectible and connecting them to the door
+	for collectible in collectibles.get_children():
+		if collectible is Collectible:
+			total_collectible += 1
+			collectible.collectible_collected.connect(_on_collectible_collected)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_collectible_collected(value: int) -> void:
+	collectible_collected += value
+	if collectible_collected >= total_collectible:
+		exit_door.open()

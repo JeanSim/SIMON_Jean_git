@@ -2,7 +2,7 @@ class_name Collectible
 
 extends Area2D
 
-signal coin_collected(value: int)
+signal collectible_collected(value: int)
 
 @export var value := 1;
 
@@ -25,5 +25,5 @@ func _on_body_entered(body: Node2D) -> void:
 		collect()
 		
 func collect() -> void:
-	coin_collected.emit(value)
+	collectible_collected.emit(value)
 	self.queue_free()

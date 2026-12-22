@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://b4imrq5uxj650"]
 
+[ext_resource type="Script" uid="uid://d1gv1i5prhnbs" path="res://assets/scripts/door/exit_level_door.gd" id="1_8ncep"]
 [ext_resource type="Texture2D" uid="uid://b2rv1vv2vgxg8" path="res://assets/art/2d/door/exit_level_door_closed.png" id="1_qp767"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h4ebn"]
 size = Vector2(127, 203)
 
 [node name="Area2D" type="Area2D" unique_id=1518002529]
+script = ExtResource("1_8ncep")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1450058633]
 position = Vector2(-1, 1)
