@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cb3o5bb7r2naa"]
+
+[ext_resource type="Script" uid="uid://db7epv1b0gg5d" path="res://assets/scenes/main_menu.gd" id="1_8at84"]
+
+[node name="Control" type="Control" unique_id=1725996266]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8at84")
+
+[node name="PlayButton" type="Button" parent="." unique_id=1416673550]
+layout_mode = 0
+offset_left = 467.0
+offset_top = 215.0
+offset_right = 584.0
+offset_bottom = 274.0
+text = "Play"
+
+[node name="QuitButton" type="Button" parent="." unique_id=1880706810]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 362.0
+offset_right = 587.0
+offset_bottom = 431.0
+text = "Quit"
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]
