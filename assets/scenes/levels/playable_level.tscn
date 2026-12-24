@@ -40,31 +40,47 @@ position = Vector2(1097, -316)
 position = Vector2(890, -465)
 
 [node name="Area2D5" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="4" unique_id=313238152 instance=ExtResource("5_dw1id")]
-position = Vector2(1735, 181)
+position = Vector2(1501, 185)
 
 [node name="Area2D6" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="5" unique_id=1298818489 instance=ExtResource("5_dw1id")]
-position = Vector2(2845, 180)
+position = Vector2(3253, 177)
 
 [node name="Area2D7" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="6" unique_id=180979063 instance=ExtResource("5_dw1id")]
-position = Vector2(3035, -589)
+position = Vector2(3438, -587)
 
 [node name="Area2D8" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="7" unique_id=1634264795 instance=ExtResource("5_dw1id")]
-position = Vector2(3892, -603)
+position = Vector2(4301, -522)
 
-[node name="Area2D9" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="8" unique_id=959798535 instance=ExtResource("5_dw1id")]
-position = Vector2(4526, -13)
+[node name="Area2D9" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="8" unique_id=972248902 instance=ExtResource("5_dw1id")]
+position = Vector2(4987, -476)
+
+[node name="Plateforme" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="9" unique_id=1150440976 instance=ExtResource("1_lmod5")]
+position = Vector2(5038.9995, -368)
+scale = Vector2(7.7984557, 8.964597)
+
+[node name="Plateforme2" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="10" unique_id=1550784606 instance=ExtResource("1_lmod5")]
+position = Vector2(4606, 153)
+scale = Vector2(100.08413, 15.360376)
+
+[node name="Plateforme3" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="11" unique_id=24999425 instance=ExtResource("1_lmod5")]
+position = Vector2(5511, -395)
+scale = Vector2(10.089339, 51.262154)
+
+[node name="Plateforme4" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="12" unique_id=1101246476 instance=ExtResource("1_lmod5")]
+position = Vector2(5052, -857.99994)
+scale = Vector2(56.064003, 5.1855044)
 
 [node name="Area2D" parent="LevelManager/exit_door" parent_id_path=PackedInt32Array(1673419978, 1596567804) index="0" unique_id=1518002529]
-position = Vector2(4437, -609)
+position = Vector2(5098, -501.00006)
 scale = Vector2(0.1870264, 0.20886107)
 
 [node name="Plateforme2" parent="." unique_id=1743530472 instance=ExtResource("1_lmod5")]
-position = Vector2(476.00003, -45)
-scale = Vector2(19.148888, 16.16552)
+position = Vector2(517, -45)
+scale = Vector2(23.228888, 16.16552)
 
 [node name="Plateforme5" parent="." unique_id=1626401653 instance=ExtResource("1_lmod5")]
-position = Vector2(949, -362)
-scale = Vector2(22.229671, 13.919044)
+position = Vector2(950, -217)
+scale = Vector2(19.989403, 28.652119)
 
 [node name="Plateforme7" parent="." unique_id=1275136653 instance=ExtResource("1_lmod5")]
 position = Vector2(594, -488)
@@ -72,24 +88,90 @@ scale = Vector2(5.7640123, 16.359003)
 
 [node name="Plateforme6" parent="." unique_id=1067348659 instance=ExtResource("1_lmod5")]
 position = Vector2(2030.9998, 44.99997)
-scale = Vector2(59.674526, 5.0825334)
+scale = Vector2(98.853676, 5.0825334)
 
 [node name="Plateforme3" parent="." unique_id=1485663043 instance=ExtResource("1_lmod5")]
-position = Vector2(3052, -338)
+position = Vector2(3455, -336)
 scale = Vector2(44.471035, 43.411568)
 
 [node name="Path2D" parent="." unique_id=1945317589 instance=ExtResource("5_f1qgy")]
-position = Vector2(3607, -715.00006)
+position = Vector2(4016, -634.00006)
 scale = Vector2(9.420516, 6.3362455)
 curve = SubResource("Curve2D_f1qgy")
 loop = false
-speed_scale = 0.5
 
-[node name="Path2D2" parent="." unique_id=2015610738 instance=ExtResource("5_f1qgy")]
-position = Vector2(4235, -128.00002)
-scale = Vector2(-11.228025, 6.8810024)
-curve = SubResource("Curve2D_f1qgy")
-loop = false
-speed_scale = 0.5
+[node name="Label3" type="Label" parent="." unique_id=1581917066]
+offset_left = -61.0
+offset_top = -146.0
+offset_right = 276.0
+offset_bottom = -71.0
+pivot_offset = Vector2(149, 16)
+text = "Il est possible de wall climb
+
+shift en direction du mur quand sur un mur"
+
+[node name="Label4" type="Label" parent="." unique_id=480498112]
+offset_left = 302.0
+offset_top = -309.0
+offset_right = 639.0
+offset_bottom = -234.0
+pivot_offset = Vector2(149, 16)
+text = "Il est possible de wall jump"
+
+[node name="Label5" type="Label" parent="." unique_id=2038496098]
+offset_left = 654.0
+offset_top = -616.0
+offset_right = 1025.0
+offset_bottom = -582.0
+pivot_offset = Vector2(149, 16)
+text = "Il y a une pièce a gauche, tenter un double jump"
+
+[node name="Label6" type="Label" parent="." unique_id=1012707263]
+offset_left = 1028.0
+offset_top = -590.0
+offset_right = 1484.0
+offset_bottom = -515.0
+pivot_offset = Vector2(149, 16)
+text = "Après un double jump
+maintener barre espace
+pour planer"
+
+[node name="Label7" type="Label" parent="." unique_id=2028729381]
+offset_left = 2458.0
+offset_top = -173.0
+offset_right = 2914.0
+offset_bottom = -139.0
+pivot_offset = Vector2(149, 16)
+text = "Appuyer sur shift permet un dash (réalisable dans les airs)
+
+Maintenir shift permet de courir
+
+ récupérer la pièce se trouvant toute a gauche grâce au sprint "
+
+[node name="Label8" type="Label" parent="." unique_id=968740597]
+offset_left = 3540.0
+offset_top = -905.0
+offset_right = 4270.0
+offset_bottom = -830.0
+pivot_offset = Vector2(149, 16)
+text = "Vous êtes arriver à la fin,
+ empreinter la plateforme mouvente
+ pour accéder à la porte de sortie"
+
+[node name="Label9" type="Label" parent="." unique_id=1924496553]
+offset_left = 1153.0
+offset_top = -121.0
+offset_right = 1883.0
+offset_bottom = -72.0
+pivot_offset = Vector2(149, 16)
+text = "Vous pouver recontinuer
+le chemin vers la droite"
+
+[node name="Label2" type="Label" parent="." unique_id=76244869]
+offset_left = -279.0
+offset_top = -201.0
+offset_right = 125.0
+offset_bottom = -178.0
+text = "Récupérer toutes les pièces pour débloquer la sortie"
 
 [editable path="LevelManager"]
