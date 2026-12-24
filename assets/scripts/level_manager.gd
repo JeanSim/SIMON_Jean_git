@@ -26,4 +26,4 @@ func _on_collectible_collected(value: int) -> void:
 		exit_door.open()
 
 func _on_door_entered() -> void:
-	get_tree().call_deferred("reload_current_scene")
+	get_tree().change_scene_to_file("res://assets/scenes/mainMenu.tscn")

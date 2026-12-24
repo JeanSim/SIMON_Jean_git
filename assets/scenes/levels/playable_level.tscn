@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://b8u3k1w848rh4"]
+
+[ext_resource type="PackedScene" uid="uid://cqdjcx4d4xwjc" path="res://assets/scenes/plateforme.tscn" id="1_lmod5"]
+[ext_resource type="PackedScene" uid="uid://bimrbusqh5ikp" path="res://assets/prefabs/player/player_controller(pixel).tscn" id="2_pcgwi"]
+[ext_resource type="PackedScene" uid="uid://ctj2p0c0xb00c" path="res://assets/ui/collectibleCounter.tscn" id="3_sdumh"]
+[ext_resource type="PackedScene" uid="uid://xso3e2s0qiij" path="res://assets/scripts/level_manager.tscn" id="4_w1280"]
+[ext_resource type="PackedScene" uid="uid://c01g5y3xvotgv" path="res://assets/scripts/collectible/Collectible.tscn" id="5_dw1id"]
+[ext_resource type="PackedScene" uid="uid://b0vwddxngji44" path="res://assets/scripts/movingPlateform/movingPlateform.tscn" id="5_f1qgy"]
+
+[sub_resource type="Curve2D" id="Curve2D_f1qgy"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0.15783691, 0, 0, 0, 0, 52.651062, 0.31565857)
+}
+point_count = 2
+
+[node name="PlayableLevel" type="Node2D" unique_id=362481520]
+
+[node name="Plateforme" parent="." unique_id=775058681 instance=ExtResource("1_lmod5")]
+position = Vector2(1, 67)
+scale = Vector2(28.465221, 4.7819185)
+
+[node name="PlayerController" parent="." unique_id=1228833412 instance=ExtResource("2_pcgwi")]
+position = Vector2(8, -8)
+
+[node name="CollectibleCounter" parent="." unique_id=2132394070 instance=ExtResource("3_sdumh")]
+
+[node name="LevelManager" parent="." unique_id=1673419978 instance=ExtResource("4_w1280")]
+position = Vector2(-291, -210)
+
+[node name="Area2D" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="0" unique_id=829328170]
+position = Vector2(347, 208)
+
+[node name="Area2D2" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="1" unique_id=58810393 instance=ExtResource("5_dw1id")]
+position = Vector2(649, -20)
+
+[node name="Area2D3" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="2" unique_id=1358495281 instance=ExtResource("5_dw1id")]
+position = Vector2(1097, -316)
+
+[node name="Area2D4" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="3" unique_id=770936483 instance=ExtResource("5_dw1id")]
+position = Vector2(890, -465)
+
+[node name="Area2D5" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="4" unique_id=313238152 instance=ExtResource("5_dw1id")]
+position = Vector2(1735, 181)
+
+[node name="Area2D6" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="5" unique_id=1298818489 instance=ExtResource("5_dw1id")]
+position = Vector2(2845, 180)
+
+[node name="Area2D7" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="6" unique_id=180979063 instance=ExtResource("5_dw1id")]
+position = Vector2(3035, -589)
+
+[node name="Area2D8" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="7" unique_id=1634264795 instance=ExtResource("5_dw1id")]
+position = Vector2(3892, -603)
+
+[node name="Area2D9" parent="LevelManager/Collectibles" parent_id_path=PackedInt32Array(1673419978, 1246211841) index="8" unique_id=959798535 instance=ExtResource("5_dw1id")]
+position = Vector2(4526, -13)
+
+[node name="Area2D" parent="LevelManager/exit_door" parent_id_path=PackedInt32Array(1673419978, 1596567804) index="0" unique_id=1518002529]
+position = Vector2(4437, -609)
+scale = Vector2(0.1870264, 0.20886107)
+
+[node name="Plateforme2" parent="." unique_id=1743530472 instance=ExtResource("1_lmod5")]
+position = Vector2(476.00003, -45)
+scale = Vector2(19.148888, 16.16552)
+
+[node name="Plateforme5" parent="." unique_id=1626401653 instance=ExtResource("1_lmod5")]
+position = Vector2(949, -362)
+scale = Vector2(22.229671, 13.919044)
+
+[node name="Plateforme7" parent="." unique_id=1275136653 instance=ExtResource("1_lmod5")]
+position = Vector2(594, -488)
+scale = Vector2(5.7640123, 16.359003)
+
+[node name="Plateforme6" parent="." unique_id=1067348659 instance=ExtResource("1_lmod5")]
+position = Vector2(2030.9998, 44.99997)
+scale = Vector2(59.674526, 5.0825334)
+
+[node name="Plateforme3" parent="." unique_id=1485663043 instance=ExtResource("1_lmod5")]
+position = Vector2(3052, -338)
+scale = Vector2(44.471035, 43.411568)
+
+[node name="Path2D" parent="." unique_id=1945317589 instance=ExtResource("5_f1qgy")]
+position = Vector2(3607, -715.00006)
+scale = Vector2(9.420516, 6.3362455)
+curve = SubResource("Curve2D_f1qgy")
+loop = false
+speed_scale = 0.5
+
+[node name="Path2D2" parent="." unique_id=2015610738 instance=ExtResource("5_f1qgy")]
+position = Vector2(4235, -128.00002)
+scale = Vector2(-11.228025, 6.8810024)
+curve = SubResource("Curve2D_f1qgy")
+loop = false
+speed_scale = 0.5
+
+[editable path="LevelManager"]
