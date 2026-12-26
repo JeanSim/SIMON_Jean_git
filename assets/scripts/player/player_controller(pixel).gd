@@ -17,6 +17,7 @@ enum STATE {
 	TURNING,
 }
 
+## All these variables help define the behavior and rules for each state
 const FALL_GRAVITY := 1500.0
 const FALL_VELOCITY := 500.0
 const WALK_VELOCITY := 200.0
@@ -72,7 +73,7 @@ func switch_state(to_state: STATE) -> void:
 	## state specific things that need to run only once upon entering a new state
 	match active_state:
 		STATE.FALL:
-			#afin d'empêcher l'animation de tomber de empiter sur l'animation de double jump
+			## To prevent the falling animation from going to war with the double jump animation
 			if previous_state != STATE.DOUBLE_JUMP:
 				animated_sprite.play("fall")
 			if previous_state == STATE.FLOOR:
@@ -149,8 +150,10 @@ func switch_state(to_state: STATE) -> void:
 		STATE.TURNING:
 			set_facing_direction(-facing_direction)
 
-#defining player movements and state transitions
+## Defining player movements and state transitions
 func process_state(delta: float) -> void:
+	
+	## this is where the movements and transitions for each states are defined 
 	match active_state:
 		STATE.FALL:
 			velocity.y = move_toward(velocity.y, FALL_VELOCITY, FALL_GRAVITY * delta)
