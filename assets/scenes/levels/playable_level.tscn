@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://xso3e2s0qiij" path="res://assets/scripts/level_manager.tscn" id="4_w1280"]
 [ext_resource type="PackedScene" uid="uid://c01g5y3xvotgv" path="res://assets/scripts/collectible/Collectible.tscn" id="5_dw1id"]
 [ext_resource type="PackedScene" uid="uid://b0vwddxngji44" path="res://assets/scripts/movingPlateform/movingPlateform.tscn" id="5_f1qgy"]
+[ext_resource type="PackedScene" uid="uid://c1tuqihuloa3y" path="res://assets/scenes/death_zone.tscn" id="7_fk0ls"]
 
 [sub_resource type="Curve2D" id="Curve2D_f1qgy"]
 _data = {
@@ -173,5 +174,9 @@ offset_top = -201.0
 offset_right = 125.0
 offset_bottom = -178.0
 text = "Récupérer toutes les pièces pour débloquer la sortie"
+
+[node name="death_zone" parent="." unique_id=1121089782 instance=ExtResource("7_fk0ls")]
+position = Vector2(882.00006, 705.0001)
+scale = Vector2(526.3216, 56.1365)
 
 [editable path="LevelManager"]
